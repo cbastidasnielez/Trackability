@@ -351,11 +351,40 @@ el botón **"Quiero entrenar 🐧"** de la portada.
 
 - Siete pestañas, una por día (L a D), con el día de hoy marcado y un anillo
   de progreso en cada una. Al entrar se abre el día actual.
-- Cada día muestra su rutina como checklist: lunes (jalón), martes (pilates
-  más un extra de abdominales con su vídeo de YouTube), miércoles (empuje),
-  jueves (Hyrox), viernes (glúteo + tren superior + core, en tres bloques),
-  sábado (Hyrox) y domingo (descanso). Desde octubre de 2026 hay dos
-  sesiones de Hyrox por semana: el jueves sustituye al descanso activo.
+- Cada día muestra su rutina como checklist: lunes (glúteo e isquios +
+  anchura de espalda), martes (pilates más un extra de abdominales con su
+  vídeo de YouTube), miércoles (cuádriceps + grosor de espalda), jueves
+  (Hyrox), viernes (glúteo + espalda alta + core), sábado (Hyrox) y domingo
+  (descanso). Desde octubre de 2026 hay dos sesiones de Hyrox por semana: el
+  jueves sustituye al descanso activo.
+- **Etapa 2 · Piernas y espalda** (desde el lunes 14/12/2026, 12 semanas):
+  tras cuatro meses con la rutina anterior, el plan se especializa en la
+  estética de piernas y espalda, que se trabajan los tres días de gym.
+  - **La etapa** (`ETAPA`): tarjeta arriba del lateral con la semana (de 12),
+    una barra de 3 bloques de 4 rayas y la fase, *Carga* o *Descarga*. La
+    cuarta semana de cada bloque es de **descarga**: la web pone sola la
+    mitad de series, quita las técnicas, avisa arriba del día y en el Hyrox
+    pide ritmo cómodo. «Cómo funciona esta etapa» explica las reglas y las
+    técnicas. Pasadas las 12 semanas dice «Etapa completada».
+  - **Ejercicios con letra**: `k` (A, B1, B2…), `s` series, `r` reps
+    (`'6–10'`), `extra`, `forma` (tempo o pausa, chip azul) y `tec` (técnica
+    de la última serie, chip dorado y explicación en las notas: `drop`,
+    `myo`, `parciales` o `rest`, definidas en `TECNICAS`).
+  - **Superseries**: los que comparten letra (B1 y B2) van juntos bajo
+    «Superserie B», unidos por una línea dorada. El primero lleva
+    `pausa: 0`: al tocar una serie no arranca el descanso y avisa «Sin
+    descanso · ahora …»; «Ahora» va pasando al de la pareja con menos series.
+    Cada ejercicio lleva su propio descanso (`pausa`), 150 s en los pesados.
+  - **Doble progresión**: además del peso se anotan las **reps de la última
+    serie** (un botón por número del rango, más uno por debajo y otro por
+    encima; columna `reps` en `pesos_entreno`, ver `supabase-entreno-v3.sql`).
+    Encima del peso, un consejo: «Toca subir · prueba 130 lb» cuando llegó al
+    tope (y el campo viene ya con ese peso: `sube` lb, 10 en los grandes y 5
+    en el resto; la mitad en kg), «Mismo peso · busca 11 reps» si está dentro
+    del rango, o «Mantén…» si se quedó por debajo.
+  - El historial de un ejercicio es el de su **nombre**, sea el día que sea:
+    hip thrust, prensa, jalón, búlgara… conservan lo anotado en la etapa 1.
+  - Curl y tríceps quedan como **opcionales** (`+`) el lunes y el miércoles.
 - Botones **"Marcar todo el día"** y **"Reiniciar día"**, y un contador
   semanal (días hechos / 7).
 - **Pensada para usarla entrenando**, con el móvil en una mano:
@@ -366,8 +395,9 @@ el botón **"Quiero entrenar 🐧"** de la portada.
     y arranca el descanso; al completar todas, el ejercicio queda hecho.
     Tocar una ya hecha la deshace. Se guardan solo en ese móvil
     (`entreno-series-<lunes>`);
-  - **peso**: − [ 65 kg ] + Guardar, relleno con el último peso para
-    repetirlo de un toque; los botones suman o restan 2,5 kg (5 lb);
+  - **peso**: − [ 65 kg ] + Guardar, relleno con lo que toca hoy (el último
+    peso, o el siguiente si toca subir); los botones suman o restan 2,5 kg
+    (5 lb). Debajo, las reps de la última serie;
   - **barra de abajo**: el ejercicio que toca y el descanso (60 s, 90 s o
     2 min). Durante el descanso muestra la cuenta atrás, ±15 s y "Listo";
     al acabar vibra, pita y avisa;
@@ -386,16 +416,10 @@ el botón **"Quiero entrenar 🐧"** de la portada.
   Chloe Ting: 17 ejercicios de 30 s con 10 s de descanso cada dos, unos 10
   minutos. Se ve entera en un desplegable bajo el enlace al vídeo. Es una
   sola casilla: la rutina se lee, no se marca ejercicio a ejercicio.
-- **Bombeo opcional de brazos**: el lunes, tras el curl, *Bombeo de bíceps ·
-  curl en polea baja*; el miércoles, tras el tríceps en polea, *Bombeo de
-  tríceps · extensión por encima de la cabeza con cuerda*. Los dos son
-  2 × 20–25 con 30 s de descanso y drop set en la última, con sus notas
-  (peso al 40–50 %, tensión continua, alternativa sin polea). Llevan la
-  etiqueta **Opcional · no cuenta para el día** y borde discontinuo: no
-  cuentan en el anillo ni en el día completado, "Marcar todo el día" no los
-  marca, y cuando lo obligatorio está hecho la barra dice "Día hecho · queda
-  el opcional". Sus series arrancan un descanso de 30 s (nueva opción de
-  descanso, junto a 60, 90 y 120).
+- **Opcionales**: llevan la etiqueta **Opcional · no cuenta para el día** y
+  borde discontinuo: no cuentan en el anillo ni en el día completado,
+  "Marcar todo el día" no los marca, y cuando lo obligatorio está hecho la
+  barra dice "Día hecho · queda el opcional".
 - Un ejercicio puede llevar `enlace: { url, texto }`, `rutina: [...]` (como
   el martes) y un `id` propio,
   `opcional: true` (no cuenta para el día), `pausa` (segundos de descanso
@@ -428,8 +452,11 @@ el botón **"Quiero entrenar 🐧"** de la portada.
     de Carl Rogers; bajo la casilla, Lucas 2:19 («María guardaba todas estas
     cosas, meditándolas en su corazón»).
 
-El plan vive en `PLAN` dentro de `entrenar.html`. Para cambiar un ejercicio
-basta con editar ahí el texto; no hay nada más que tocar.
+El plan vive en `PLAN` dentro de `entrenar.html`, y la etapa en `ETAPA`
+(número, nombre, lunes de inicio, semanas y tamaño del bloque). Para cambiar
+un ejercicio basta con editar ahí el texto; si se cambia su nombre, su
+historial de pesos empieza de cero. Para empezar la etapa siguiente: nuevo
+`PLAN` y `ETAPA` con el lunes en que empieza.
 
 ## Recetas para comer juntos
 
