@@ -343,6 +343,21 @@ porque ya llegó: se abre tocándola. Es estática: ya no hay enlaces de rastreo
 API de USPS. La función `api/carta.mjs` se borró; está en el historial de git
 por si algún día llega otra carta.
 
+## En pausa mientras Carlos vuela ✈️
+
+`public/pausa.js`, cargado al principio de la portada, `/entrenar`,
+`/recetas` y `/juego`, tapa la app con una pantalla de **App en pausa**
+durante el viaje a Orlando del 26/12/2026: un avión, «Carlos vuela hacia
+ti», la fase del viaje (Barcelona → Lisboa, escala, cruzando el Atlántico,
+aterrizado), la ruta con el avión avanzando, la cuenta atrás hasta aterrizar
+(19:10 hora de Orlando), la foto del castillo (`public/foto-castillo.jpg`)
+con «Toca renovar esta foto 📸», los dos vuelos en hora de Orlando, la
+llegada (terminal C, solo cabina) y «Juntos hasta el jueves 7 de enero».
+Se repinta cada 30 s y **se quita sola** a las 02:30 UTC del 27/12 (`FIN`).
+Abajo, «Entrar a la app igualmente» la oculta durante esa visita. No lleva
+localizadores ni datos de la reserva. Para otro viaje: `VUELOS`, `FIN` y
+los textos de arriba del archivo.
+
 ## Quiero entrenar
 
 `/entrenar.html` (en Vercel también `/entrenar`) es la página del plan de
